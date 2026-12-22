@@ -1,0 +1,75 @@
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0a0a0c;
+  color: #e4e4ec;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pixelated-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.dmg-lcd-grid {
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(8, 24, 32, 0.3) 0px,
+      rgba(8, 24, 32, 0.3) 1px,
+      transparent 1px,
+      transparent calc(100% / 160)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(8, 24, 32, 0.3) 0px,
+      rgba(8, 24, 32, 0.3) 1px,
+      transparent 1px,
+      transparent calc(100% / 144)
+    );
+}
+
+@keyframes amber-mutation-flash {
+  0% {
+    background-color: rgba(245, 158, 11, 0.34);
+    box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.78);
+  }
+  100% {
+    background-color: rgba(245, 158, 11, 0);
+    box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0);
+  }
+}
+
+.animate-amber-flash {
+  animation: amber-mutation-flash 420ms ease-out forwards;
+}
+
+.workbench-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #24242e #0a0a0c;
+}
+
+.workbench-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.workbench-scroll::-webkit-scrollbar-track {
+  background: #0a0a0c;
+}
+
+.workbench-scroll::-webkit-scrollbar-thumb {
+  background: #1f1f26;
+  border-radius: 3px;
+}
+
+.workbench-scroll::-webkit-scrollbar-thumb:hover {
+  background: #32323e;
+}
